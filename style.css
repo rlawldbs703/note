@@ -1,0 +1,1446 @@
+/* =========================================================
+   기본
+========================================================= */
+
+* {
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            145deg,
+            #e6f5f8,
+            #f5fafb
+        );
+
+    color: #455860;
+
+    font-family:
+        "Noto Sans KR",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    border: 0;
+
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================================
+   COVER
+========================================================= */
+
+.cover {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+.cover-card {
+    width: 100%;
+    max-width: 390px;
+
+    padding:
+        65px 30px;
+
+    text-align: center;
+
+    background: #fffdf7;
+
+    box-shadow:
+        0 20px 60px
+        rgba(70, 120, 140, .14);
+}
+
+.cover-small {
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #8fb5c2;
+}
+
+.cover h1 {
+    margin-top: 22px;
+
+    font-family: Georgia, serif;
+
+    font-size: 45px;
+
+    font-weight: 400;
+
+    line-height: 1.25;
+}
+
+.cover-line {
+    width: 45px;
+    height: 1px;
+
+    margin: 28px auto;
+
+    background: #a7cbd5;
+}
+
+.cover-text {
+    line-height: 2;
+
+    font-size: 14px;
+
+    color: #71838a;
+}
+
+.cover-dday {
+    margin-top: 30px;
+}
+
+.cover-dday span {
+    display: block;
+
+    font-size: 10px;
+
+    color: #9aaeb5;
+}
+
+.cover-dday strong {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 27px;
+
+    color: #76afc1;
+}
+
+.open-button {
+    width: 100%;
+
+    margin-top: 38px;
+
+    padding: 14px;
+
+    border-radius: 30px;
+
+    background: #91c6d7;
+
+    color: white;
+
+    font-size: 13px;
+
+    transition: .15s;
+}
+
+.open-button:active {
+    transform: scale(.98);
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+    width: 100%;
+    max-width: 600px;
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding:
+        25px
+        20px
+        105px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.top-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: #8fb4c0;
+}
+
+.top-header h1 {
+    margin-top: 7px;
+
+    font-family: Georgia, serif;
+
+    font-size: 28px;
+
+    font-weight: 400;
+}
+
+.header-dday {
+    text-align: right;
+}
+
+.header-dday span {
+    display: block;
+
+    font-size: 9px;
+
+    color: #9aabb1;
+}
+
+.header-dday strong {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 22px;
+
+    color: #76aec0;
+}
+
+
+/* =========================================================
+   CALENDAR
+========================================================= */
+
+.calendar-top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+.calendar-top h2 {
+    font-family: Georgia, serif;
+
+    font-size: 23px;
+
+    font-weight: 400;
+}
+
+.month-arrow {
+    width: 35px;
+    height: 35px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #7daebb;
+
+    font-size: 22px;
+
+    transition: .15s;
+}
+
+.month-arrow:active {
+    transform: scale(.9);
+}
+
+.calendar {
+    padding:
+        10px 5px 15px;
+
+    background: #fffdf7;
+
+    box-shadow:
+        0 10px 30px
+        rgba(70, 120, 140, .07);
+}
+
+.weekdays {
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, 1fr);
+}
+
+.weekdays span {
+    padding: 9px 0;
+
+    text-align: center;
+
+    font-size: 10px;
+
+    color: #9aa9ae;
+}
+
+.weekdays .sun {
+    color: #d99a9a;
+}
+
+.weekdays .sat {
+    color: #7eafbf;
+}
+
+.calendar-days {
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, 1fr);
+}
+
+.calendar-day {
+    position: relative;
+
+    min-height: 78px;
+
+    padding: 6px 3px;
+
+    border-top:
+        1px solid #edf1ef;
+}
+
+.calendar-day.empty {
+    cursor: default;
+}
+
+.date-number {
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 26px;
+    height: 26px;
+
+    border-radius: 50%;
+
+    font-size: 12px;
+}
+
+.calendar-day.today .date-number {
+    background: #91c6d7;
+
+    color: white;
+}
+
+
+/* =========================================================
+   PLUS
+========================================================= */
+
+.date-plus {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 18px;
+    height: 18px;
+
+    margin-top: 4px;
+
+    border-radius: 50%;
+
+    background: #edf7fa;
+
+    color: #78adbc;
+
+    font-size: 13px;
+
+    opacity: .85;
+
+    transition: .15s;
+}
+
+.date-plus:active {
+    transform: scale(.85);
+}
+
+
+/* =========================================================
+   CALENDAR ICON
+========================================================= */
+
+.date-icons {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 3px;
+
+    margin-top: 4px;
+}
+
+.calendar-icon {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 22px;
+    height: 22px;
+
+    background: transparent;
+
+    border-radius: 50%;
+
+    font-size: 15px;
+
+    transition: .15s;
+}
+
+.calendar-icon:active {
+    background: #edf7fa;
+
+    transform: scale(.85);
+}
+
+
+/* =========================================================
+   CALENDAR LEGEND
+========================================================= */
+
+.calendar-legend {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 15px;
+
+    font-size: 9px;
+
+    color: #9aadb3;
+}
+
+
+/* =========================================================
+   DIARY
+========================================================= */
+
+.page-title {
+    margin-bottom: 20px;
+}
+
+.page-title h2 {
+    margin-top: 7px;
+
+    font-family: Georgia, serif;
+
+    font-size: 27px;
+
+    font-weight: 400;
+}
+
+.diary-filter {
+    display: flex;
+
+    gap: 7px;
+
+    margin-bottom: 20px;
+}
+
+.filter-button {
+    padding:
+        8px 15px;
+
+    border-radius: 20px;
+
+    background: #edf5f7;
+
+    color: #8da1a8;
+
+    font-size: 11px;
+
+    transition: .15s;
+}
+
+.filter-button.active {
+    background: #cfe9ef;
+
+    color: #558f9f;
+}
+
+.diary-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+}
+
+.diary-card {
+    padding: 20px;
+
+    background: #fffdf7;
+
+    border-left:
+        3px solid #a6d2df;
+
+    box-shadow:
+        0 5px 20px
+        rgba(70, 120, 140, .06);
+
+    cursor: pointer;
+
+    transition: .15s;
+}
+
+.diary-card:active {
+    transform: scale(.99);
+}
+
+.diary-card-date {
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    color: #8eabb5;
+}
+
+.diary-card-author {
+    margin-top: 5px;
+
+    font-size: 10px;
+
+    color: #83a5ae;
+}
+
+.diary-card h3 {
+    margin-top: 8px;
+
+    font-family: Georgia, serif;
+
+    font-size: 19px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+.diary-card-preview {
+    margin-top: 9px;
+
+    color: #7c8d93;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    max-height: 38px;
+
+    overflow: hidden;
+}
+
+.empty-diary {
+    padding: 50px 10px;
+
+    text-align: center;
+
+    color: #9aaeb4;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   BOTTOM NAV
+========================================================= */
+
+.bottom-nav {
+    position: fixed;
+
+    left: 50%;
+    bottom: 0;
+
+    transform:
+        translateX(-50%);
+
+    width: 100%;
+    max-width: 600px;
+
+    height: 70px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    background:
+        rgba(255, 255, 255, .95);
+
+    border-top:
+        1px solid #dcebef;
+
+    backdrop-filter:
+        blur(10px);
+
+    z-index: 50;
+}
+
+.nav-button {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 4px;
+
+    background: transparent;
+
+    color: #a1b0b5;
+}
+
+.nav-button span {
+    font-size: 17px;
+}
+
+.nav-button small {
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+.nav-button.active {
+    color: #65a6ba;
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 18px;
+}
+
+.modal-bg {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        rgba(45, 65, 75, .45);
+
+    backdrop-filter:
+        blur(5px);
+}
+
+
+/* =========================================================
+   DATE CHOICE
+========================================================= */
+
+.choice-paper {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    max-width: 380px;
+
+    padding:
+        35px 25px 25px;
+
+    background: #fffdf7;
+
+    box-shadow:
+        0 20px 60px
+        rgba(30, 60, 70, .2);
+
+    text-align: center;
+
+    border-radius: 3px;
+}
+
+.choice-paper h2 {
+    margin-bottom: 25px;
+
+    font-family: Georgia, serif;
+
+    font-size: 24px;
+
+    font-weight: 400;
+
+    color: #455860;
+}
+
+.choice-buttons {
+    display: flex;
+
+    gap: 7px;
+}
+
+.choice-button {
+    flex: 1;
+
+    padding:
+        13px 5px;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+
+    transition: .15s;
+}
+
+.choice-button:active {
+    transform: scale(.96);
+}
+
+.choice-button.write {
+    background: #d8edf2;
+
+    color: #568f9f;
+}
+
+.choice-button.event {
+    background: #f5e4e2;
+
+    color: #ad7777;
+}
+
+.choice-button.cancel {
+    background: #edf0f0;
+
+    color: #89999e;
+}
+
+
+/* =========================================================
+   RECORD / WRITE
+========================================================= */
+
+.record-paper,
+.write-paper {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    max-width: 550px;
+
+    max-height: 88vh;
+
+    overflow-y: auto;
+
+    padding:
+        35px 25px;
+
+    background: #fffdf7;
+
+    box-shadow:
+        0 20px 60px
+        rgba(30, 60, 70, .2);
+
+    border-radius: 3px;
+}
+
+.close-button {
+    position: absolute;
+
+    top: 12px;
+    right: 15px;
+
+    background: transparent;
+
+    color: #9aa9ae;
+
+    font-size: 27px;
+
+    line-height: 1;
+}
+
+.diary-date,
+.write-date {
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #8eafb9;
+}
+
+
+/* =========================================================
+   RECORD VIEW
+========================================================= */
+
+.record-paper h2 {
+    margin-top: 10px;
+
+    font-family: Georgia, serif;
+
+    font-size: 27px;
+
+    font-weight: 400;
+
+    line-height: 1.4;
+}
+
+.record-author {
+    margin-top: 8px;
+
+    font-size: 11px;
+
+    color: #82a4ae;
+}
+
+.record-content {
+    margin-top: 25px;
+
+    line-height: 2;
+
+    white-space: pre-line;
+
+    font-size: 14px;
+
+    word-break: break-word;
+}
+
+.record-actions {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 25px;
+}
+
+.edit-button,
+.delete-button {
+    flex: 1;
+
+    padding: 10px;
+
+    border-radius: 4px;
+
+    font-size: 11px;
+}
+
+.edit-button {
+    background: #eaf6f9;
+
+    color: #609aaa;
+}
+
+.delete-button {
+    background: #f9eded;
+
+    color: #c08080;
+}
+
+
+/* =========================================================
+   PHOTO
+========================================================= */
+
+.photo-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 8px;
+
+    margin-top: 25px;
+}
+
+.photo-grid img {
+    width: 100%;
+
+    aspect-ratio: 1;
+
+    object-fit: cover;
+
+    border-radius: 2px;
+}
+
+.photo-preview {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 6px;
+
+    margin-top: 10px;
+}
+
+.photo-preview img {
+    width: 100%;
+
+    aspect-ratio: 1;
+
+    object-fit: cover;
+
+    border-radius: 2px;
+}
+
+
+/* =========================================================
+   COMMENTS
+========================================================= */
+
+.comments {
+    margin-top: 35px;
+
+    padding-top: 25px;
+
+    border-top:
+        1px solid #e4ecee;
+}
+
+.comments h3 {
+    margin-bottom: 15px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+.comment-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+
+/* 댓글 하나 */
+
+.comment {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding:
+        11px 13px;
+
+    border-radius: 12px;
+
+    background: #edf7fa;
+}
+
+
+/* 댓글 내용 */
+
+.comment-main {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.comment-name {
+    display: block;
+
+    margin-bottom: 3px;
+
+    font-size: 9px;
+
+    color: #78a3ae;
+}
+
+.comment-content {
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+
+    color: #53666d;
+}
+
+
+/* 댓글 수정 / 삭제 */
+
+.comment-actions {
+    display: flex;
+
+    flex-shrink: 0;
+
+    gap: 7px;
+
+    align-items: center;
+
+    padding-top: 1px;
+}
+
+.comment-actions button {
+    padding: 2px 1px;
+
+    background: transparent;
+
+    font-size: 9px;
+
+    color: #9aa9ae;
+
+    transition: .15s;
+}
+
+.comment-actions button:active {
+    opacity: .5;
+
+    transform: scale(.9);
+}
+
+.comment-edit {
+    color: #75a4af !important;
+}
+
+.comment-delete {
+    color: #c18b8b !important;
+}
+
+
+/* 댓글 없음 */
+
+.empty-comment {
+    padding:
+        15px 0;
+
+    text-align: center;
+
+    color: #a1afb4;
+
+    font-size: 11px;
+}
+
+
+/* 댓글 작성 */
+
+.comment-input {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-top: 15px;
+}
+
+.comment-person {
+    display: flex;
+
+    gap: 6px;
+}
+
+.comment-person-button {
+    padding:
+        6px 10px;
+
+    border-radius: 15px;
+
+    background: #f1f6f8;
+
+    color: #8aa1a8;
+
+    font-size: 10px;
+
+    transition: .15s;
+}
+
+.comment-person-button.selected {
+    background: #d8edf2;
+
+    color: #5791a2;
+}
+
+.comment-row {
+    display: flex;
+
+    gap: 6px;
+}
+
+.comment-row input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 11px;
+
+    border:
+        1px solid #dce8eb;
+
+    border-radius: 20px;
+
+    outline: none;
+
+    background: white;
+
+    color: #53656c;
+
+    font-size: 12px;
+}
+
+.comment-row input:focus {
+    border-color: #a7ced8;
+}
+
+.comment-row button {
+    padding:
+        0 14px;
+
+    border-radius: 20px;
+
+    background: #91c6d7;
+
+    color: white;
+
+    font-size: 11px;
+
+    white-space: nowrap;
+
+    transition: .15s;
+}
+
+.comment-row button:active {
+    transform: scale(.95);
+}
+
+.comment-row button.editing {
+    background: #77aebb;
+}
+
+
+/* =========================================================
+   WRITE
+========================================================= */
+
+.write-paper h2 {
+    margin-top: 10px;
+
+    margin-bottom: 5px;
+
+    font-family: Georgia, serif;
+
+    font-size: 27px;
+
+    font-weight: 400;
+}
+
+.write-paper label {
+    display: block;
+
+    margin-top: 18px;
+
+    margin-bottom: 7px;
+
+    font-size: 11px;
+
+    color: #758b93;
+}
+
+.person-select {
+    display: flex;
+
+    gap: 8px;
+}
+
+.person-button {
+    flex: 1;
+
+    padding: 11px;
+
+    border-radius: 4px;
+
+    background: #f1f7f8;
+
+    color: #91a3a9;
+
+    font-size: 12px;
+
+    transition: .15s;
+}
+
+.person-button.selected {
+    background: #d9edf2;
+
+    color: #5794a5;
+}
+
+.write-input,
+.write-textarea {
+    width: 100%;
+
+    border:
+        1px solid #dce8eb;
+
+    border-radius: 3px;
+
+    outline: none;
+
+    background: white;
+
+    color: #53656c;
+
+    font-size: 13px;
+}
+
+.write-input {
+    padding: 12px;
+}
+
+.write-input:focus,
+.write-textarea:focus {
+    border-color: #a7ced8;
+}
+
+.write-textarea {
+    min-height: 170px;
+
+    padding: 13px;
+
+    resize: vertical;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   ICON SELECT
+========================================================= */
+
+.icon-select,
+.event-icon-select {
+    display: flex;
+
+    gap: 7px;
+
+    flex-wrap: wrap;
+}
+
+.icon-button,
+.event-icon-button {
+    width: 39px;
+    height: 39px;
+
+    border-radius: 50%;
+
+    background: #f1f7f8;
+
+    font-size: 18px;
+
+    transition: .15s;
+}
+
+.icon-button:active,
+.event-icon-button:active {
+    transform: scale(.9);
+}
+
+.icon-button.selected,
+.event-icon-button.selected {
+    background: #d6edf2;
+
+    box-shadow:
+        inset 0 0 0 2px #91c6d7;
+}
+
+
+/* =========================================================
+   PHOTO UPLOAD
+========================================================= */
+
+.photo-upload {
+    display: flex !important;
+
+    justify-content: center;
+
+    padding: 13px;
+
+    border:
+        1px dashed #a9cbd4;
+
+    border-radius: 4px;
+
+    color: #78a8b5 !important;
+
+    background: #f5fbfc;
+
+    cursor: pointer;
+
+    transition: .15s;
+}
+
+.photo-upload:active {
+    background: #edf7f9;
+}
+
+
+/* =========================================================
+   SAVE
+========================================================= */
+
+.save-button {
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 14px;
+
+    border-radius: 4px;
+
+    background: #91c6d7;
+
+    color: white;
+
+    font-size: 13px;
+
+    transition: .15s;
+}
+
+.save-button:active {
+    transform: scale(.98);
+}
+
+
+/* =========================================================
+   EVENT
+========================================================= */
+
+.special-event {
+    padding: 15px;
+
+    background: #fff8f5;
+
+    border-left:
+        3px solid #e3a0a0;
+}
+
+.special-event-title {
+    font-family: Georgia, serif;
+
+    font-size: 22px;
+
+    line-height: 1.5;
+}
+
+.special-event-date {
+    margin-top: 5px;
+
+    font-size: 10px;
+
+    color: #b68b8b;
+}
+
+.event-actions {
+    display: flex;
+
+    gap: 7px;
+
+    margin-top: 12px;
+}
+
+.event-actions button {
+    padding:
+        7px 12px;
+
+    border-radius: 4px;
+
+    background: #f7e9e7;
+
+    color: #ad7777;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .app {
+        padding-left: 14px;
+
+        padding-right: 14px;
+    }
+
+    .calendar-day {
+        min-height: 72px;
+    }
+
+    .cover h1 {
+        font-size: 40px;
+    }
+
+    .choice-buttons {
+        gap: 5px;
+    }
+
+    .choice-button {
+        font-size: 10px;
+
+        padding-left: 3px;
+
+        padding-right: 3px;
+    }
+
+    .comment {
+        gap: 6px;
+
+        padding-left: 10px;
+
+        padding-right: 10px;
+    }
+
+    .comment-actions {
+        gap: 5px;
+    }
+}

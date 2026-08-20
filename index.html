@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>우리의 기록</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+<!-- =========================================
+     COVER
+========================================= -->
+
+<section id="cover" class="cover">
+
+    <div class="cover-card">
+
+        <p class="cover-small">
+            OUR LITTLE DIARY
+        </p>
+
+        <h1>
+            우리의<br>
+            기록
+        </h1>
+
+        <div class="cover-line"></div>
+
+        <p class="cover-text">
+        SH & JY <br>
+        </p>
+
+        <div class="cover-dday">
+
+            <span>
+                2026 수능까지
+            </span>
+
+            <strong id="coverDday">
+                D-?
+            </strong>
+
+        </div>
+
+        <button
+            id="openDiary"
+            class="open-button"
+        >
+            다이어리 열기
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     MAIN APP
+========================================= -->
+
+<main
+    id="app"
+    class="app hidden"
+>
+
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div>
+
+            <p class="eyebrow">
+                OUR DIARY
+            </p>
+
+            <h1>
+                우리의 기록
+            </h1>
+
+        </div>
+
+
+        <div class="header-dday">
+
+            <span>
+                수능까지
+            </span>
+
+            <strong id="dday">
+                D-?
+            </strong>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================
+         CALENDAR PAGE
+    ====================================== -->
+
+    <section
+        id="calendarPage"
+        class="page"
+    >
+
+        <div class="calendar-top">
+
+            <button
+                id="prevMonth"
+                class="month-arrow"
+            >
+                ‹
+            </button>
+
+            <h2 id="monthTitle"></h2>
+
+            <button
+                id="nextMonth"
+                class="month-arrow"
+            >
+                ›
+            </button>
+
+        </div>
+
+
+        <div class="calendar">
+
+            <div class="weekdays">
+
+                <span class="sun">일</span>
+                <span>월</span>
+                <span>화</span>
+                <span>수</span>
+                <span>목</span>
+                <span>금</span>
+                <span class="sat">토</span>
+
+            </div>
+
+
+            <div
+                id="calendarDays"
+                class="calendar-days"
+            ></div>
+
+        </div>
+
+
+     
+
+    </section>
+
+
+
+    <!-- =====================================
+         DIARY PAGE
+    ====================================== -->
+
+    <section
+        id="diaryPage"
+        class="page hidden"
+    >
+
+        <div class="page-title">
+
+            <p class="eyebrow">
+                DIARY
+            </p>
+
+            <h2>
+                우리의 일기 모아보기
+            </h2>
+
+        </div>
+
+
+        <div class="diary-filter">
+
+            <button
+                class="filter-button active"
+                data-filter="all"
+            >
+                전체
+            </button>
+
+            <button
+                class="filter-button"
+                data-filter="지윤"
+            >
+                지윤 🤍
+            </button>
+
+            <button
+                class="filter-button"
+                data-filter="상혁"
+            >
+                상혁 💙
+            </button>
+
+        </div>
+
+
+        <div
+            id="diaryList"
+            class="diary-list"
+        ></div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =========================================
+     BOTTOM NAVIGATION
+========================================= -->
+
+<nav
+    id="bottomNav"
+    class="bottom-nav hidden"
+>
+
+    <button
+        class="nav-button active"
+        data-page="calendar"
+    >
+
+        <span>♡</span>
+
+        <small>
+            CALENDAR
+        </small>
+
+    </button>
+
+
+    <button
+        class="nav-button"
+        data-page="diary"
+    >
+
+        <span>📖</span>
+
+        <small>
+            DIARY
+        </small>
+
+    </button>
+
+</nav>
+
+
+
+<!-- =========================================
+     DATE CHOICE MODAL
+     +를 눌렀을 때 나오는 팝업
+========================================= -->
+
+<div
+    id="dateChoiceModal"
+    class="modal hidden"
+>
+
+    <div class="modal-bg"></div>
+
+
+    <article class="choice-paper">
+
+        <button
+            id="closeChoice"
+            class="close-button"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            기록을 남길까요?
+        </h2>
+
+
+        <div class="choice-buttons">
+
+            <button
+                id="choiceWrite"
+                class="choice-button write"
+            >
+                기록 작성
+            </button>
+
+
+            <button
+                id="choiceEvent"
+                class="choice-button event"
+            >
+                이벤트 추가
+            </button>
+
+
+            <button
+                id="choiceCancel"
+                class="choice-button cancel"
+            >
+                취소
+            </button>
+
+        </div>
+
+    </article>
+
+</div>
+
+
+
+<!-- =========================================
+     RECORD VIEW MODAL
+========================================= -->
+
+<div
+    id="recordModal"
+    class="modal hidden"
+>
+
+    <div class="modal-bg"></div>
+
+
+    <article class="record-paper">
+
+        <button
+            id="closeRecord"
+            class="close-button"
+        >
+            ×
+        </button>
+
+
+        <p
+            id="recordDate"
+            class="diary-date"
+        ></p>
+
+
+        <div id="recordBody"></div>
+
+    </article>
+
+</div>
+
+
+
+<!-- =========================================
+     WRITE RECORD MODAL
+========================================= -->
+
+<div
+    id="writeModal"
+    class="modal hidden"
+>
+
+    <div class="modal-bg"></div>
+
+
+    <article class="write-paper">
+
+        <button
+            id="closeWrite"
+            class="close-button"
+        >
+            ×
+        </button>
+
+
+        <p class="eyebrow">
+            WRITE
+        </p>
+
+
+        <h2 id="writeModalTitle">
+            기록 남기기
+        </h2>
+
+
+        <p
+            id="writeDate"
+            class="write-date"
+        ></p>
+
+
+
+        <!-- 작성자 -->
+
+        <label>
+            누가 작성했나요?
+        </label>
+
+
+        <div class="person-select">
+
+            <button
+                class="person-button selected"
+                data-person="지윤"
+            >
+                지윤 🤍
+            </button>
+
+
+            <button
+                class="person-button"
+                data-person="상혁"
+            >
+                상혁 💙
+            </button>
+
+        </div>
+
+
+
+        <!-- 제목 -->
+
+        <label>
+            제목
+        </label>
+
+
+        <input
+            id="titleInput"
+            class="write-input"
+            type="text"
+            placeholder="오늘의 제목"
+        >
+
+
+
+        <!-- 내용 -->
+
+        <label>
+            이야기
+        </label>
+
+
+        <textarea
+            id="contentInput"
+            class="write-textarea"
+            placeholder="오늘은 어떤 하루였어?"
+        ></textarea>
+
+
+
+        <!-- 아이콘 -->
+
+        <label>
+            캘린더에 표시할 아이콘
+        </label>
+
+
+        <div class="icon-select">
+
+            <button
+                class="icon-button selected"
+                data-icon="💌"
+            >
+                💌
+            </button>
+
+            <button
+                class="icon-button"
+                data-icon="📷"
+            >
+                📷
+            </button>
+
+            <button
+                class="icon-button"
+                data-icon="⭐"
+            >
+                ⭐
+            </button>
+
+            <button
+                class="icon-button"
+                data-icon="☀️"
+            >
+                ☀️
+            </button>
+
+            <button
+                class="icon-button"
+                data-icon="🌙"
+            >
+                🌙
+            </button>
+
+            <button
+                class="icon-button"
+                data-icon="❤️"
+            >
+                ❤️
+            </button>
+
+            <button
+                class="icon-button"
+                data-icon="🍀"
+            >
+                🍀
+            </button>
+
+            <button
+                class="icon-button"
+                data-icon="🎀"
+            >
+                🎀
+            </button>
+
+        </div>
+
+
+
+        <!-- 사진 -->
+
+        <label>
+            사진
+        </label>
+
+
+        <label class="photo-upload">
+
+            📷 사진 추가
+
+            <input
+                id="photoInput"
+                type="file"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+        </label>
+
+
+        <div
+            id="photoPreview"
+            class="photo-preview"
+        ></div>
+
+
+
+        <!-- 저장 -->
+
+        <button
+            id="saveRecord"
+            class="save-button"
+        >
+            기록 남기기
+        </button>
+
+    </article>
+
+</div>
+
+
+
+<!-- =========================================
+     EVENT MODAL
+========================================= -->
+
+<div
+    id="eventModal"
+    class="modal hidden"
+>
+
+    <div class="modal-bg"></div>
+
+
+    <article class="write-paper">
+
+        <button
+            id="closeEvent"
+            class="close-button"
+        >
+            ×
+        </button>
+
+
+        <p class="eyebrow">
+            EVENT
+        </p>
+
+
+        <h2 id="eventModalTitle">
+            특별한 날 추가
+        </h2>
+
+
+        <p
+            id="eventDate"
+            class="write-date"
+        ></p>
+
+
+
+        <label>
+            이벤트 이름
+        </label>
+
+
+        <input
+            id="eventTitle"
+            class="write-input"
+            type="text"
+            placeholder="예: 첫 데이트"
+        >
+
+
+
+        <label>
+            캘린더 아이콘
+        </label>
+
+
+        <div class="event-icon-select">
+
+            <button
+                class="event-icon-button selected"
+                data-icon="❤️"
+            >
+                ❤️
+            </button>
+
+            <button
+                class="event-icon-button"
+                data-icon="🎂"
+            >
+                🎂
+            </button>
+
+            <button
+                class="event-icon-button"
+                data-icon="🎁"
+            >
+                🎁
+            </button>
+
+            <button
+                class="event-icon-button"
+                data-icon="✈️"
+            >
+                ✈️
+            </button>
+
+            <button
+                class="event-icon-button"
+                data-icon="⭐"
+            >
+                ⭐
+            </button>
+
+            <button
+                class="event-icon-button"
+                data-icon="📌"
+            >
+                📌
+            </button>
+
+        </div>
+
+
+        <button
+            id="saveEvent"
+            class="save-button"
+        >
+            이벤트 추가
+        </button>
+
+    </article>
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
